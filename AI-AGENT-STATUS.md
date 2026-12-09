@@ -11,7 +11,7 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 - **Implementation:** Rust crate — 2 source file(s), ~470 LOC
 - **Language:** rust · **Maturity:** Implemented
 - **Tests:** `tests/` present · **CI workflows:** 2
-- **Last commit:** Implement blkid: filesystem signature prober (15 formats) (2026-12-09)
+- **Last commit:** Add AI-AGENT-STATUS.md (2026-12-09)
 - **Working tree:** clean
 
 ## Connection status
