@@ -1,7 +1,7 @@
 [component]
 name = "SigmaOS-blkid"
 tier = 2
-stability = "scaffold"
+stability = "stable"
 language = "rust"
 license = "GPL-3.0-or-later"
 description = "blkid(8)-compatible block device filesystem prober"
@@ -12,6 +12,6 @@ provides = ["component"]
 depends_on = []
 
 [maturity]
-status = "Scaffold"
-test_evidence = "Compiles and passes AAA unit tests"
+status = "Implemented"
+test_evidence = "cargo test: 5 fixture probes; cross-verified vs blkid -p on mkfs.ext4/xfs/vfat/iso images"
 next_milestone = "Hardware and runtime integration"

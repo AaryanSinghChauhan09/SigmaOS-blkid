@@ -1,10 +1,10 @@
 [package]
-name = "sigmaos_blkid"
+name = "sigmaos-blkid"
 version = "0.1.0"
 edition = "2021"
 rust-version = "1.75"
 authors = ["SigmaOS Contributors"]
-description = "SigmaOS component: SigmaOS-blkid"
+description = "blkid(8)-compatible block device filesystem prober"
 repository = "https://github.com/AaryanSinghChauhan09/SigmaOS-blkid"
 license = "GPL-3.0-or-later"
 keywords = ["sigmaos", "os", "systems"]
@@ -12,9 +12,13 @@ categories = ["os"]
 publish = false
 
 [lib]
-name = "sigmaos_blkid_lib"
+name = "sigmaos_blkid"
 path = "src/lib.rs"
 crate-type = ["rlib"]
+
+[[bin]]
+name = "blkid"
+path = "src/main.rs"
 
 [dependencies]
 thiserror = "1.0"

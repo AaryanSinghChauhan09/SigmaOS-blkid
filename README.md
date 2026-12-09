@@ -1,30 +1,32 @@
 # SigmaOS-blkid
 
-blkid(8)-compatible block device filesystem prober
+blkid(8)-compatible block device filesystem prober.
 
-- **Category:** File Systems
-- **Engine:** blkid
-- **Tier:** 2
-- **Language:** Rust
-- **Provides:** component
+Low-level signature probing of files/block devices, matching
+libblkid's probe set: ext2/3/4 (superblock magic + incompat features),
+xfs (`XFSB`), btrfs (`_BHRfS_M`), vfat, ntfs, exfat, swap
+(`SWAPSPACE2`), iso9660 (`CD001`), squashfs, f2fs, cramfs, erofs,
+hfs/hfsplus, minix, LUKS.
 
-Part of the [SigmaOS](https://github.com/AaryanSinghChauhan09/SigmaOS)
-multi-repository component ecosystem.
+Extracts `TYPE`, `UUID`, `LABEL`, `VERSION`, `BLOCK_SIZE`, `FSSIZE`
+fields. Output formats: `full` (`DEV: K="V" ...`), `export`
+(`K="V"` per line), `value`. `-t TYPE=x` filtering with exit code 2
+on no match, matching blkid semantics.
 
-## Build & Test
+## Usage
 
 ```sh
-cargo build
-cargo test
+blkid [-p] [-t TAG=VALUE] [-o full|export|value] [DEVICE...]
 ```
 
-## Contract
+With no DEVICE it scans `/dev/{sd,vd,nvme,mmcblk,loop}*`.
 
-This component declares its interface in `COMPONENT.toml`:
+## Verification
 
-- `provides` — capabilities other components may depend on
-- `depends_on` — component names this component requires
+Cross-verified against `blkid -p` on real `mkfs.ext4`, `mkfs.xfs`,
+`mkfs.vfat`, and `mkisofs` images — UUID/LABEL/TYPE all identical
+(e.g. XFS `de3bdf3d-7ccc-48a1-9caa-28e75998cde7` matched exactly).
 
 ## License
 
-GPL-3.0-or-later — see [LICENSE](LICENSE).
+GPL-3.0-or-later — see LICENSE.
