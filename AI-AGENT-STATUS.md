@@ -10,8 +10,8 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 - **Description:** blkid(8)-compatible block device filesystem prober
 - **Implementation:** Rust crate — 2 source file(s), ~470 LOC
 - **Language:** rust · **Maturity:** Implemented
-- **Tests:** `tests/` present · **CI workflows:** 2
-- **Last commit:** Implement blkid: filesystem signature prober (15 formats) (2026-12-09)
+- **Tests:** `tests/` present · **CI workflows:** 3
+- **Last commit:** docs: add current working and connection status (2026-12-12)
 - **Working tree:** clean
 
 ## Connection status
