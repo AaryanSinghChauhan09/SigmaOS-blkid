@@ -37,29 +37,6 @@ fn get_str(buf: &[u8]) -> String {
     String::from_utf8_lossy(&buf[..end]).trim().to_string()
 }
 
-/// Format 16 raw bytes as UUID string (ext/xfs style: time_low etc. for ext).
-fn uuid_raw_le(buf: &[u8]) -> String {
-    if buf.len() < 16 {
-        return String::new();
-    }
-    // ext: first 4 bytes little-endian u32, then 2×u16 LE, then 8 bytes
-    let t = u32::from_le_bytes(buf[0..4].try_into().unwrap());
-    let t2 = u16::from_le_bytes(buf[4..6].try_into().unwrap());
-    let t3 = u16::from_le_bytes(buf[6..8].try_into().unwrap());
-    format!(
-        "{:08x}-{:04x}-{:04x}-{:02x}{:02x}-{}",
-        t,
-        t2,
-        t3,
-        buf[8],
-        buf[9],
-        buf[10..16]
-            .iter()
-            .map(|b| format!("{b:02x}"))
-            .collect::<String>()
-    )
-}
-
 fn uuid_raw_be(buf: &[u8]) -> String {
     if buf.len() < 16 {
         return String::new();
@@ -169,12 +146,7 @@ fn probe_vfat(f: &mut File, res: &mut ProbeResult) -> io::Result<bool> {
     if !is_fat {
         return Ok(false);
     }
-    let fs_type = if fat32_sig.starts_with(b"FAT32") {
-        "vfat"
-    } else {
-        "vfat"
-    };
-    res.insert("TYPE".into(), fs_type.into());
+    res.insert("TYPE".into(), "vfat".into());
     // label: read root dir cluster — complex; check boot sector label field? none.
     // mtools-style label lives in root dir entry; for simplicity probe
     // the 11-byte field at offset 43? Not standard. Leave LABEL unset.
@@ -190,7 +162,7 @@ fn probe_ntfs(f: &mut File, res: &mut ProbeResult) -> io::Result<bool> {
     // serial at offset 0x48 (8 bytes), uuid derived
     let mut serial = [0u8; 8];
     read_at(f, 0x48, &mut serial)?;
-    let s = u64::from_le_bytes(serial.try_into().unwrap());
+    let s = u64::from_le_bytes(serial);
     res.insert("UUID".into(), format!("{s:016X}"));
     res.insert("TYPE".into(), "ntfs".into());
     Ok(true)
@@ -278,7 +250,7 @@ fn probe_squashfs(f: &mut File, res: &mut ProbeResult) -> io::Result<bool> {
 fn probe_f2fs(f: &mut File, res: &mut ProbeResult) -> io::Result<bool> {
     let mut b = [0u8; 4];
     // f2fs magic 0xF2F52010 at offset 1024
-    if read_at(f, 1024, &mut b)? < 4 || u32::from_le_bytes(b.try_into().unwrap()) != 0xF2F5_2010 {
+    if read_at(f, 1024, &mut b)? < 4 || u32::from_le_bytes(b) != 0xF2F5_2010 {
         return Ok(false);
     }
     // uuid at offset 1040? f2fs_super_block: magic(4) ... uuid at 0x40?
@@ -352,7 +324,7 @@ fn probe_minix(f: &mut File, res: &mut ProbeResult) -> io::Result<bool> {
 fn probe_erofs(f: &mut File, res: &mut ProbeResult) -> io::Result<bool> {
     // erofs magic 0xE0F5E1E2 at offset 1024
     let mut b = [0u8; 4];
-    if read_at(f, 1024, &mut b)? < 4 || u32::from_le_bytes(b.try_into().unwrap()) != 0xE0F5_E1E2 {
+    if read_at(f, 1024, &mut b)? < 4 || u32::from_le_bytes(b) != 0xE0F5_E1E2 {
         return Ok(false);
     }
     res.insert("TYPE".into(), "erofs".into());
@@ -360,10 +332,9 @@ fn probe_erofs(f: &mut File, res: &mut ProbeResult) -> io::Result<bool> {
 }
 
 /// All registered probers in priority order.
-const PROBERS: &[(
-    &str,
-    fn(&mut File, u64, &mut ProbeResult) -> io::Result<bool>,
-)] = &[
+type Prober = fn(&mut File, u64, &mut ProbeResult) -> io::Result<bool>;
+
+const PROBERS: &[(&str, Prober)] = &[
     ("luks", |f, _s, r| probe_luks(f, r)),
     ("ext", |f, _s, r| probe_ext(f, r)),
     ("xfs", |f, _s, r| probe_xfs(f, r)),

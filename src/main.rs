@@ -1,8 +1,7 @@
 //! blkid — filesystem prober CLI.
 
-use sigmaos_blkid::{probe, probe_all};
+use sigmaos_blkid::probe_all;
 use std::env;
-use std::path::Path;
 use std::process::ExitCode;
 
 const USAGE: &str = "blkid [OPTIONS] [DEVICE...]
