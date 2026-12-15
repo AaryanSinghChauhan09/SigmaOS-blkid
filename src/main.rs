@@ -26,14 +26,25 @@ fn main() -> ExitCode {
     let mut args = env::args().skip(1).peekable();
     while let Some(a) = args.next() {
         match a.as_str() {
-            "-h" | "--help" => { print!("{USAGE}"); return ExitCode::SUCCESS; }
-            "-V" | "--version" => { println!("blkid 0.1.0 (SigmaOS)"); return ExitCode::SUCCESS; }
+            "-h" | "--help" => {
+                print!("{USAGE}");
+                return ExitCode::SUCCESS;
+            }
+            "-V" | "--version" => {
+                println!("blkid 0.1.0 (SigmaOS)");
+                return ExitCode::SUCCESS;
+            }
             "-p" | "--probe" | "-c" | "--cache-file" => {
-                if a == "-c" || a == "--cache-file" { let _ = args.next(); }
+                if a == "-c" || a == "--cache-file" {
+                    let _ = args.next();
+                }
             }
             "-o" | "--output" => output = args.next().unwrap_or_else(|| "full".into()),
             "-t" | "--match-tag" => match_tag = args.next(),
-            _ if a.starts_with('-') => { eprintln!("blkid: invalid option: {a}"); return ExitCode::from(1); }
+            _ if a.starts_with('-') => {
+                eprintln!("blkid: invalid option: {a}");
+                return ExitCode::from(1);
+            }
             _ => devices.push(a),
         }
     }
@@ -42,7 +53,12 @@ fn main() -> ExitCode {
         if let Ok(rd) = std::fs::read_dir("/dev") {
             for e in rd.flatten() {
                 let n = e.file_name().to_string_lossy().to_string();
-                if n.starts_with("sd") || n.starts_with("vd") || n.starts_with("nvme") || n.starts_with("mmcblk") || n.starts_with("loop") {
+                if n.starts_with("sd")
+                    || n.starts_with("vd")
+                    || n.starts_with("nvme")
+                    || n.starts_with("mmcblk")
+                    || n.starts_with("loop")
+                {
                     devices.push(e.path().to_string_lossy().to_string());
                 }
             }
@@ -50,7 +66,10 @@ fn main() -> ExitCode {
     }
     let results = match probe_all(&devices) {
         Ok(r) => r,
-        Err(e) => { eprintln!("blkid: {e}"); return ExitCode::from(1); }
+        Err(e) => {
+            eprintln!("blkid: {e}");
+            return ExitCode::from(1);
+        }
     };
     let mut found = false;
     for (dev, fields) in &results {
@@ -75,7 +94,13 @@ fn main() -> ExitCode {
                 // print only the value of first field? blkid -o value prints
                 // values space-separated for single tag
                 let vals: Vec<&String> = fields.values().collect();
-                println!("{}", vals.iter().map(|s| s.as_str()).collect::<Vec<_>>().join(" "));
+                println!(
+                    "{}",
+                    vals.iter()
+                        .map(|s| s.as_str())
+                        .collect::<Vec<_>>()
+                        .join(" ")
+                );
             }
             _ => {
                 let mut parts = Vec::new();

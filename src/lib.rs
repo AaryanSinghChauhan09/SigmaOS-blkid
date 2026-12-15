@@ -48,8 +48,15 @@ fn uuid_raw_le(buf: &[u8]) -> String {
     let t3 = u16::from_le_bytes(buf[6..8].try_into().unwrap());
     format!(
         "{:08x}-{:04x}-{:04x}-{:02x}{:02x}-{}",
-        t, t2, t3, buf[8], buf[9],
-        buf[10..16].iter().map(|b| format!("{b:02x}")).collect::<String>()
+        t,
+        t2,
+        t3,
+        buf[8],
+        buf[9],
+        buf[10..16]
+            .iter()
+            .map(|b| format!("{b:02x}"))
+            .collect::<String>()
     )
 }
 
@@ -59,8 +66,20 @@ fn uuid_raw_be(buf: &[u8]) -> String {
     }
     format!(
         "{:02x}{:02x}{:02x}{:02x}-{:02x}{:02x}-{:02x}{:02x}-{:02x}{:02x}-{}",
-        buf[0], buf[1], buf[2], buf[3], buf[4], buf[5], buf[6], buf[7],
-        buf[8], buf[9], buf[10..16].iter().map(|b| format!("{b:02x}")).collect::<String>()
+        buf[0],
+        buf[1],
+        buf[2],
+        buf[3],
+        buf[4],
+        buf[5],
+        buf[6],
+        buf[7],
+        buf[8],
+        buf[9],
+        buf[10..16]
+            .iter()
+            .map(|b| format!("{b:02x}"))
+            .collect::<String>()
     )
 }
 
@@ -144,11 +163,17 @@ fn probe_vfat(f: &mut File, res: &mut ProbeResult) -> io::Result<bool> {
     let oem = get_str(&b[3..11]);
     let fat_sig = &b[54..62];
     let fat32_sig = &b[82..90];
-    let is_fat = fat_sig.starts_with(b"FAT") || fat32_sig.starts_with(b"FAT32") || fat32_sig.starts_with(b"FAT16");
+    let is_fat = fat_sig.starts_with(b"FAT")
+        || fat32_sig.starts_with(b"FAT32")
+        || fat32_sig.starts_with(b"FAT16");
     if !is_fat {
         return Ok(false);
     }
-    let fs_type = if fat32_sig.starts_with(b"FAT32") { "vfat" } else { "vfat" };
+    let fs_type = if fat32_sig.starts_with(b"FAT32") {
+        "vfat"
+    } else {
+        "vfat"
+    };
     res.insert("TYPE".into(), fs_type.into());
     // label: read root dir cluster — complex; check boot sector label field? none.
     // mtools-style label lives in root dir entry; for simplicity probe
@@ -183,10 +208,14 @@ fn probe_exfat(f: &mut File, res: &mut ProbeResult) -> io::Result<bool> {
     // label: UTF-16 at offset 0x6B, 11 chars
     let mut lbl = [0u8; 22];
     read_at(f, 0x6B, &mut lbl)?;
-    let label: String = lbl.chunks(2).filter_map(|c| {
-        let v = u16::from_le_bytes([c[0], c[1]]);
-        char::from_u32(v as u32)
-    }).take_while(|c| *c != '\0').collect();
+    let label: String = lbl
+        .chunks(2)
+        .filter_map(|c| {
+            let v = u16::from_le_bytes([c[0], c[1]]);
+            char::from_u32(v as u32)
+        })
+        .take_while(|c| *c != '\0')
+        .collect();
     set(res, "LABEL", label);
     res.insert("TYPE".into(), "exfat".into());
     Ok(true)
@@ -204,7 +233,7 @@ fn probe_swap(f: &mut File, size: u64, res: &mut ProbeResult) -> io::Result<bool
     let sig = &tail[6..16];
     if sig == b"SWAPSPACE2" || sig == b"SWAPSPACE\0" {
         res.insert("TYPE".into(), "swap".into());
-        // UUID at last 72 bytes of page? swap header: uuid at offset 4? 
+        // UUID at last 72 bytes of page? swap header: uuid at offset 4?
         // swap_header: magic(10) version(4) last_page(4) ... uuid at 0x0c?
         // blkid reports UUID from swap header area near end.
         let mut hdr = [0u8; 1024];
@@ -331,7 +360,10 @@ fn probe_erofs(f: &mut File, res: &mut ProbeResult) -> io::Result<bool> {
 }
 
 /// All registered probers in priority order.
-const PROBERS: &[(&str, fn(&mut File, u64, &mut ProbeResult) -> io::Result<bool>)] = &[
+const PROBERS: &[(
+    &str,
+    fn(&mut File, u64, &mut ProbeResult) -> io::Result<bool>,
+)] = &[
     ("luks", |f, _s, r| probe_luks(f, r)),
     ("ext", |f, _s, r| probe_ext(f, r)),
     ("xfs", |f, _s, r| probe_xfs(f, r)),
