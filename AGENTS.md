@@ -19,3 +19,7 @@ cargo fmt --check
 - NO DEMO & NO STUB — real working code only.
 - Fidelity target: probe results identical to `blkid -p` for the
   supported filesystem set.
+
+## Repository Skill
+
+- Read `.agents/skills/sigmaos-blkid-maintenance/SKILL.md` before changing code, tests, manifests, or documentation.
