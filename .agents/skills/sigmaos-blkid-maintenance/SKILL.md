@@ -1,6 +1,6 @@
 ---
 name: sigmaos-blkid-maintenance
-description: Maintain SigmaOS-blkid (system): blkid(8)-compatible block device filesystem prober
+description: "Maintain SigmaOS-blkid (system): blkid(8)-compatible block device filesystem prober"
 ---
 
 # SigmaOS-blkid Maintenance & Parity Skill
