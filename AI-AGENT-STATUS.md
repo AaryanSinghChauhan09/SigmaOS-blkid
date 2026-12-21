@@ -8,7 +8,7 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 
 - **Component:** SigmaOS-blkid
 - **Description:** blkid(8)-compatible block device filesystem prober
-- **Implementation:** Rust crate — 2 source file(s), ~497 LOC
+- **Implementation:** Rust — 3 source file(s), ~634 LOC + 1 shell script(s), ~4 LOC
 - **Language:** rust · **Maturity:** Implemented
 - **Tests:** `tests/` present · **CI workflows:** 3
 - **Last commit:** docs(contributing): replace stub with fleet-standard guide (2026-12-21)
