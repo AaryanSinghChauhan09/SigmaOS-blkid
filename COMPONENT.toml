@@ -8,7 +8,7 @@ description = "blkid(8)-compatible block device filesystem prober"
 upstream = []
 
 [contract]
-provides = ["component"]
+provides = ["blkid", "sigmaos-blkid"]
 depends_on = []
 
 [maturity]
