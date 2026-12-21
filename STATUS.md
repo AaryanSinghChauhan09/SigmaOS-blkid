@@ -15,7 +15,7 @@
 
 ## Contract
 
-- Provides:  component
+- Provides:  `blkid`, `sigmaos-blkid`
 - Depends on:  
 - Interconnect hook: `tools-sigmaos.sh`
 
