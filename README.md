@@ -30,3 +30,9 @@ Cross-verified against `blkid -p` on real `mkfs.ext4`, `mkfs.xfs`,
 ## License
 
 GPL-3.0-or-later — see LICENSE.
+
+## See Also
+
+- [SigmaOS](https://github.com/AaryanSinghChauhan09/SigmaOS) — fleet connector & registry
+- [SigmaOS-meta](https://github.com/AaryanSinghChauhan09/SigmaOS-meta) — fleet status & agent guide
+- [SigmaOS-ISO](https://github.com/AaryanSinghChauhan09/SigmaOS-ISO) — bootable images + installers
