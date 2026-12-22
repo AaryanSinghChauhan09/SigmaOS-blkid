@@ -6,7 +6,7 @@ blkid(8)-compatible block device filesystem prober
 
 SigmaOS-blkid is a SigmaOS component. **Language:** rust · **Tier:** 2 · **Stability:** stable
 
-**Provides:** `component`
+**Provides:** `blkid`, `sigmaos-blkid`
 
 **Depends on:** (none)
 
