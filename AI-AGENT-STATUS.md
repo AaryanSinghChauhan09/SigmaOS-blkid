@@ -11,7 +11,7 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 - **Implementation:** Rust — 3 source file(s), ~634 LOC + 1 shell script(s), ~4 LOC
 - **Language:** rust · **Maturity:** Implemented
 - **Tests:** `tests/` present · **CI workflows:** 3
-- **Last commit:** docs: sync wiki provides from component contract (2026-12-22)
+- **Last commit:** skills: add Debian/Mint parity, testing, and docs/security AI agent skills (2026-12-23)
 - **Working tree:** clean
 
 ## Connection status
