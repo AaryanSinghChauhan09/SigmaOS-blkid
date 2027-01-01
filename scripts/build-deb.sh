@@ -89,7 +89,7 @@ Section: utils
 Priority: optional
 Depends: libc6
 Description: blkid(8)-compatible block device filesystem prober
- blkid(8)-compatible block device filesystem prober
+ SigmaOS component: blkid(8)-compatible block device filesystem prober
 CTL
 
 PKG_DESC="$(sed -n 's/^Description: //p' "${STAGE}/DEBIAN/control" | head -1)"
