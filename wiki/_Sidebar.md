@@ -2,6 +2,7 @@
 
 - [Home](Home.md)
 - [blkid_Wiki](blkid_Wiki.md) — SigmaOS-blkid Component Wiki
+- [Development-Plan](Development-Plan.md) — SigmaOS-blkid — Development Plan
 
 ## Fleet
 
