@@ -1,3 +1,5 @@
+#![forbid(unsafe_code)]
+
 //! blkid — filesystem prober CLI.
 
 use sigmaos_blkid::probe_all;
